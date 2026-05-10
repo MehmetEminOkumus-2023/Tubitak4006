@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÜBİTAK 4006 - Soru Paneli</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #e9ecef; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .quiz-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); max-width: 380px; width: 90%; text-align: center; }
+        h3 { color: #2d3436; line-height: 1.4; margin-bottom: 25px; }
+        .options { display: grid; gap: 10px; }
+        button { 
+            padding: 15px; 
+            border: 2px solid #dfe6e9; 
+            border-radius: 12px; 
+            background: #fff; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: 500;
+            transition: 0.3s; 
+        }
+        button:hover:not(:disabled) { background-color: #74b9ff; color: white; border-color: #74b9ff; }
+        /* Kilitlendiğinde butonların görünümü */
+        button:disabled { cursor: default; opacity: 0.7; }
+        
+        #result { margin-top: 25px; font-size: 1.2rem; font-weight: bold; min-height: 30px; }
+        .correct { color: #27ae60; border: 2px solid #27ae60 !important; background: #eafaf1 !important; opacity: 1 !important; }
+        .wrong { color: #eb4d4b; border: 2px solid #eb4d4b !important; background: #fff5f5 !important; opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h3>Soru 1: Bilgisayarın "beyni" olarak adlandırılan birim nedir?</h3>
+    
+    <div class="options">
+        <button onclick="check(this, false)">RAM</button>
+        <button onclick="check(this, true)">İşlemci (CPU)</button>
+        <button onclick="check(this, false)">Hard Disk</button>
+        <button onclick="check(this, false)">Anakart</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    let answered = false; // Cevap verildi mi kontrolü
+
+    function check(btn, isCorrect) {
+        if (answered) return; // Eğer zaten cevaplandıysa fonksiyonu durdur
+
+        answered = true; // Cevap verildi olarak işaretle
+        const resultDiv = document.getElementById('result');
+        const allButtons = document.querySelectorAll('button');
+
+        // Tüm butonları tıklanamaz yap
+        allButtons.forEach(b => b.disabled = true);
+
+        if (isCorrect) {
+            btn.className = "correct"; // Tıklanan butonu yeşil yap
+            resultDiv.innerHTML = "Cevabınız Doğru! ✅";
+        } else {
+            btn.className = "wrong"; // Tıklanan butonu kırmızı yap
+            resultDiv.innerHTML = "Cevabınız Yanlış. ❌";
+            
+            // Doğru olanı da kullanıcıya göster (Opsiyonel)
+            allButtons.forEach(b => {
+                if(b.innerText.includes("İşlemci")) b.style.borderColor = "#27ae60";
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
